@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calificación</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/home">Colegio</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/students">Estudiantes</a></li>
+        <li class="nav-item"><a class="nav-link" href="/professors">Profesores</a></li>
+        <li class="nav-item"><a class="nav-link" href="/rectors">Rectores</a></li>
+        <li class="nav-item"><a class="nav-link" href="/subjects">Materias</a></li>
+        <li class="nav-item"><a class="nav-link" href="/grades">Calificaciones</a></li>
+        <li class="nav-item"><a class="nav-link" href="/roles">Roles</a></li>
+      </ul>
+    </div>
+    <a class="btn btn-outline-light" href="/logout">Salir</a>
+  </div>
+</nav>
+
+<div class="container">
+  <form th:action="@{/grades/save}" method="post">
+    <input type="hidden" name="id" th:value="${grade.id}"/>
+    <div class="mb-3">
+      <label class="form-label">Estudiante</label>
+      <select class="form-select" name="studentId" required>
+        <option th:each="s : ${students}" th:value="${s.id}" th:selected="${grade.student != null and grade.student.id == s.id}" th:text="${s.nombre}"></option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Materia</label>
+      <select class="form-select" name="subjectId" required>
+        <option th:each="m : ${subjects}" th:value="${m.id}" th:selected="${grade.subject != null and grade.subject.id == m.id}" th:text="${m.nombre}"></option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Profesor</label>
+      <select class="form-select" name="professorId" required>
+        <option th:each="p : ${professors}" th:value="${p.id}" th:selected="${grade.professor != null and grade.professor.id == p.id}" th:text="${p.nombre}"></option>
+      </select>
+    </div>
+    <div class="mb-3"><label class="form-label">Puntaje (0-100)</label><input type="number" step="0.01" min="0" max="100" class="form-control" name="score" th:value="${grade.score}" required></div>
+    <div class="mb-3"><label class="form-label">Fecha</label><input type="date" class="form-control" name="fecha" th:value="${grade.fecha}"></div>
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-secondary" href="/grades">Volver</a>
+  </form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
